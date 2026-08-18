@@ -1,0 +1,468 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+My Profile
+{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+
+<div class="container py-5">
+
+    <!-- ================= PROFILE CARD ================= -->
+
+    <div class="card border-0 shadow-lg profile-card mb-5">
+
+        <div class="card-body p-5">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-3 text-center">
+
+                    <img
+                        src="https://ui-avatars.com/api/?name={{ request.user.username }}&background=4f46e5&color=ffffff&size=220"
+                        class="rounded-circle shadow profile-avatar"
+                        width="170">
+
+                </div>
+
+                <div class="col-lg-9">
+
+                    <h1 class="fw-bold">
+
+                        {{ request.user.username }}
+
+                    </h1>
+
+                    <h5 class="text-light">
+
+                        {{ request.user.email }}
+
+                    </h5>
+
+                    <span class="badge bg-warning text-dark fs-6 mt-2">
+
+                        🌟 Active Quiz User
+
+                    </span>
+
+                    <hr class="border-light">
+
+                    <div class="row mt-4">
+
+                        <div class="col-md-4">
+
+                            <h6>Total Quiz</h6>
+
+                            <h3>
+
+                                {{ total_quizzes }}
+
+                            </h3>
+
+                        </div>
+
+                        <div class="col-md-4">
+
+                            <h6>Best Score</h6>
+
+                            <h3>
+
+                                {{ best_score }}
+
+                            </h3>
+
+                        </div>
+
+                        <div class="col-md-4">
+
+                            <h6>Average</h6>
+
+                            <h3>
+
+                                {{ average_score }}%
+
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= STATS ================= -->
+
+    <div class="row g-4">
+
+        <div class="col-md-3">
+
+            <div class="card stat-card text-center">
+
+                <div class="card-body">
+
+                    <div class="display-5">
+
+                        📚
+
+                    </div>
+
+                    <h2>
+
+                        {{ total_quizzes }}
+
+                    </h2>
+
+                    <p>
+
+                        Total Quizzes
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-3">
+
+            <div class="card stat-card text-center">
+
+                <div class="card-body">
+
+                    <div class="display-5">
+
+                        🏆
+
+                    </div>
+
+                    <h2>
+
+                        {{ best_score }}
+
+                    </h2>
+
+                    <p>
+
+                        Highest Score
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-3">
+
+            <div class="card stat-card text-center">
+
+                <div class="card-body">
+
+                    <div class="display-5">
+
+                        ⭐
+
+                    </div>
+
+                    <h2>
+
+                        {{ total_score }}
+
+                    </h2>
+
+                    <p>
+
+                        Total Score
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-3">
+
+            <div class="card stat-card text-center">
+
+                <div class="card-body">
+
+                    <div class="display-5">
+
+                        📈
+
+                    </div>
+
+                    <h2>
+
+                        {{ average_score }}%
+
+                    </h2>
+
+                    <p>
+
+                        Average Score
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+   </div>
+
+
+    <!-- ================= PROGRESS ================= -->
+
+    <div class="card border-0 shadow-lg mt-5">
+
+        <div class="card-header bg-primary text-white">
+
+            <h4>
+
+                📊 Performance Overview
+
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <h6>
+
+                Average Performance
+
+            </h6>
+
+            <div class="progress mb-4">
+
+                <div
+                    class="progress-bar bg-success"
+                    style="width:{{ average_score }}%">
+
+                    {{ average_score }}%
+
+                </div>
+
+            </div>
+
+            <h6>
+
+                Best Score
+
+            </h6>
+
+            <div class="progress">
+
+                <div
+                    class="progress-bar bg-warning"
+                    style="width:{% widthratio best_score 20 100 %}%">
+
+                    {{ best_score }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+        <!-- ================= RECENT HISTORY ================= -->
+
+    <div class="card border-0 shadow-lg mt-5">
+
+        <div class="card-header bg-dark text-white">
+
+            <h4 class="mb-0">
+
+                📜 Recent Quiz History
+
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            {% if results %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>#</th>
+
+                            <th>Category</th>
+
+                            <th>Score</th>
+
+                            <th>Percentage</th>
+
+                            <th>Date</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for result in results %}
+
+                        <tr>
+
+                            <td>
+
+                                {{ forloop.counter }}
+
+                            </td>
+
+                            <td>
+
+                                {{ result.category.name }}
+
+                            </td>
+
+                            <td>
+
+                                {{ result.score }}/{{ result.total }}
+
+                            </td>
+
+                            <td>
+
+                                {% if result.percentage >= 80 %}
+
+                                <span class="badge bg-success">
+
+                                    {{ result.percentage }}%
+
+                                </span>
+
+                                {% elif result.percentage >= 60 %}
+
+                                <span class="badge bg-warning text-dark">
+
+                                    {{ result.percentage }}%
+
+                                </span>
+
+                                {% else %}
+
+                                <span class="badge bg-danger">
+
+                                    {{ result.percentage }}%
+
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {{ result.created_at|date:"d M Y , h:i A" }}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="text-center py-5">
+
+                <div class="display-1">
+
+                    😔
+
+                </div>
+
+                <h3>
+
+                    No Quiz Attempted Yet
+
+                </h3>
+
+                <p class="text-muted">
+
+                    Start your first quiz to see your progress here.
+
+                </p>
+
+                <a
+                    href="{% url 'categories' %}"
+                    class="btn btn-primary btn-lg">
+
+                    🚀 Start Quiz
+
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= FOOTER CARD ================= -->
+
+    <div class="card border-0 shadow-lg mt-5">
+
+        <div class="card-body text-center">
+
+            <h4>
+
+                🎯 Keep Learning & Keep Growing
+
+            </h4>
+
+            <p class="text-muted">
+
+                Every quiz you complete improves your knowledge and your score.
+
+            </p>
+
+            <a
+                href="{% url 'categories' %}"
+                class="btn btn-success btn-lg">
+
+                Take Another Quiz
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

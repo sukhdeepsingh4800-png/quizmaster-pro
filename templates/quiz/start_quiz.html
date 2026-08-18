@@ -1,0 +1,282 @@
+    {% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+{{ category.name }} Quiz
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- Top Bar -->
+    <div class="card shadow mb-4">
+        <div class="card-body">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-4">
+                    <h3>{{ category.name }} Quiz</h3>
+                </div>
+
+                <div class="col-md-4">
+
+                    <h6 class="text-center">Progress</h6>
+
+                    <div class="progress">
+
+                        <div
+                            class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+                            id="progressBar"
+                            style="width:0%;">
+
+                            0%
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4 text-end">
+
+                    <h4 class="text-danger">
+
+                        ⏳ Time Left :
+                        <span id="timer">05:00</span>
+
+                    </h4>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <form method="POST" id="quizForm">
+
+        {% csrf_token %}
+
+        <div class="row">
+
+            <!-- Questions -->
+            <div class="col-lg-9">
+
+                {% for question in questions %}
+
+                <div class="card shadow mb-4 question-card">
+
+                    <div class="card-header bg-primary text-white">
+
+                        <strong>
+
+                            Question {{ forloop.counter }}
+                            of
+                            {{ questions|length }}
+
+                        </strong>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <h5 class="mb-4">
+
+                            {{ question.question }}
+
+                        </h5>
+
+                        <div class="form-check mb-2">
+
+                            <input
+                                class="form-check-input answer"
+                                type="radio"
+                                name="question_{{ question.id }}"
+                                value="{{ question.option1 }}">
+
+                            <label class="form-check-label">
+
+                                {{ question.option1 }}
+
+                            </label>
+
+                        </div>
+
+                        <div class="form-check mb-2">
+
+                            <input
+                                class="form-check-input answer"
+                                type="radio"
+                                name="question_{{ question.id }}"
+                                value="{{ question.option2 }}">
+
+                            <label class="form-check-label">
+
+                                {{ question.option2 }}
+
+                            </label>
+
+                        </div>
+
+                        <div class="form-check mb-2">
+
+                            <input
+                                class="form-check-input answer"
+                                type="radio"
+                                name="question_{{ question.id }}"
+                                value="{{ question.option3 }}">
+
+                            <label class="form-check-label">
+
+                                {{ question.option3 }}
+
+                            </label>
+
+                        </div>
+
+                        <div class="form-check">
+
+                            <input
+                                class="form-check-input answer"
+                                type="radio"
+                                name="question_{{ question.id }}"
+                                value="{{ question.option4 }}">
+
+                            <label class="form-check-label">
+
+                                {{ question.option4 }}
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+                            </div>
+
+            <!-- Question Palette -->
+            <div class="col-lg-3">
+
+                <div class="card shadow">
+
+                    <div class="card-header bg-dark text-white text-center">
+
+                        <strong>Question Palette</strong>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="d-flex flex-wrap gap-2 justify-content-center">
+
+                            {% for question in questions %}
+
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-secondary palette-btn"
+                                    data-index="{{ forloop.counter0 }}">
+
+                                    {{ forloop.counter }}
+
+                                </button>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Navigation Buttons -->
+
+        <div class="d-flex justify-content-between mt-4 mb-4">
+
+            <button
+                type="button"
+                class="btn btn-secondary"
+                id="prevBtn">
+
+                ⬅ Previous
+
+            </button>
+
+            <button
+                type="button"
+                class="btn btn-primary"
+                id="nextBtn">
+
+                Next ➡
+
+            </button>
+
+        </div>
+
+        <div class="text-center mb-5">
+
+            <button
+                type="submit"
+                class="btn btn-success btn-lg"
+                id="submitBtn"
+                style="display:none;">
+
+                ✅ Submit Quiz
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+<script>
+
+// ================= Timer =================
+
+let totalTime = 300;
+
+const timer = document.getElementById("timer");
+const form = document.getElementById("quizForm");
+
+const countdown = setInterval(function () {
+
+    let minutes = Math.floor(totalTime / 60);
+    let seconds = totalTime % 60;
+
+    if (seconds < 10) {
+        seconds = "0" + seconds;
+    }
+
+    timer.innerHTML = minutes + ":" + seconds;
+
+    if (totalTime <= 30) {
+        timer.classList.add("text-danger");
+    }
+
+    if (totalTime <= 0) {
+
+        clearInterval(countdown);
+
+        alert("Time is over! Quiz submitted automatically.");
+
+        form.submit();
+
+    }
+
+    totalTime--;
+
+}, 1000);
+
+</script>
+
+<script src="{% static 'js/quiz.js' %}"></script>
+
+{% endblock %}    

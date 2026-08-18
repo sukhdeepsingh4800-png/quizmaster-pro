@@ -1,0 +1,28 @@
+{% extends 'landing_base.html' %}{% load static %}
+{% block title %}QuizMaster Pro — Learn. Compete. Master.{% endblock %}
+{% block content %}
+<section class="premium-hero">
+  <div class="hero-orb orb-a"></div><div class="hero-orb orb-b"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow-pill"><span class="pulse-dot"></span> THE SMARTER WAY TO QUIZ</div>
+      <h1>Turn knowledge into <span>momentum.</span></h1>
+      <p>Challenge yourself with timed quizzes, instant analytics and a competitive leaderboard — all in one beautifully designed learning platform.</p>
+      <div class="hero-buttons"><a href="{% url 'register' %}" class="hero-primary">Start your journey <i class="bi bi-arrow-right"></i></a><a href="{% url 'login' %}" class="hero-secondary"><i class="bi bi-play-circle"></i> I already have an account</a></div>
+      <div class="hero-trust"><span><i class="bi bi-shield-check"></i> Secure accounts</span><span><i class="bi bi-lightning-charge"></i> Instant results</span><span><i class="bi bi-phone"></i> Mobile ready</span></div>
+    </div>
+    <div class="hero-product">
+      <div class="product-glow"></div>
+      <div class="mock-window">
+        <div class="mock-top"><div class="mock-dots"><i></i><i></i><i></i></div><span>quizmaster.app</span><b>•••</b></div>
+        <div class="mock-body"><div class="mock-mini"><span>YOUR PROGRESS</span><strong>82%</strong></div><div class="mock-chart"><span style="height:38%"></span><span style="height:54%"></span><span style="height:46%"></span><span style="height:70%"></span><span style="height:63%"></span><span style="height:88%"></span><span style="height:76%"></span></div><div class="mock-row"><div><small>Best score</small><b>96%</b></div><div><small>Quizzes</small><b>24</b></div><div><small>Rank</small><b>#08</b></div></div></div>
+      </div><div class="float-card float-one"><span>🏆</span><div><small>New achievement</small><b>Quiz Master</b></div></div><div class="float-card float-two"><span>⚡</span><div><small>Latest result</small><b>94% · Excellent</b></div></div>
+    </div>
+  </div>
+</section>
+<section id="stats" class="stats-strip"><div><strong>05:00</strong><span>Timed challenges</span></div><div><strong>100%</strong><span>Instant scoring</span></div><div><strong>24/7</strong><span>Practice anytime</span></div><div><strong>1</strong><span>Goal: improve</span></div></section>
+<section id="features" class="premium-section"><div class="section-head"><div><div class="section-kicker">BUILT FOR PROGRESS</div><h2>Everything you need to <span>level up.</span></h2></div><p>Simple enough to start in seconds. Powerful enough to keep you coming back.</p></div><div class="feature-grid"><article><div class="feature-icon blue"><i class="bi bi-stopwatch"></i></div><h3>Timed challenges</h3><p>Stay focused with a clean countdown timer and question-by-question navigation.</p></article><article><div class="feature-icon purple"><i class="bi bi-bar-chart-line"></i></div><h3>Performance analytics</h3><p>See attempts, averages, best scores and your learning trend at a glance.</p></article><article><div class="feature-icon gold"><i class="bi bi-trophy"></i></div><h3>Compete & climb</h3><p>Compare your results with other learners and chase the top of the board.</p></article><article><div class="feature-icon green"><i class="bi bi-patch-check"></i></div><h3>Earn certificates</h3><p>Celebrate strong performances with a polished downloadable certificate.</p></article></div></section>
+<section id="how" class="how-section"><div class="how-card"><div><div class="section-kicker">HOW IT WORKS</div><h2>Three steps. <span>One better score.</span></h2></div><div class="steps"><div><b>01</b><h4>Pick a category</h4><p>Choose the topic you want to master.</p></div><div><b>02</b><h4>Take the challenge</h4><p>Answer focused questions before time runs out.</p></div><div><b>03</b><h4>Review & improve</h4><p>Get your result, track progress and go again.</p></div></div></div></section>
+<footer class="landing-footer"><div class="landing-brand"><span class="landing-logo">⚡</span><span>QuizMaster <em>PRO</em></span></div><span>Built with Django · Designed for learners</span></footer>
+{% endblock %}

@@ -1,0 +1,445 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Quiz Result
+{% endblock %}
+
+{% block content %}
+{% if percentage >= 90 %}
+
+<canvas id="confetti-canvas"
+style="
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:9999;">
+</canvas>
+
+{% endif %}
+<div class="container mt-5">
+
+    <div class="card shadow-lg border-0 rounded-4">
+
+        <div class="card-header text-center bg-success text-white py-4">
+
+            <h1>🎉 Quiz Completed Successfully</h1>
+
+            <h4>{{ category.name }}</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row text-center mb-5">
+
+                <div class="col-md-3">
+
+                    <div class="card shadow border-0">
+
+                        <div class="card-body">
+
+                            <h5>Total Questions</h5>
+
+                            <h2 class="text-primary">
+
+                                {{ total }}
+
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="card shadow border-0">
+
+                        <div class="card-body">
+
+                            <h5>Correct</h5>
+
+                            <h2 class="text-success">
+
+                                {{ score }}
+
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="card shadow border-0">
+
+                        <div class="card-body">
+
+                            <h5>Wrong</h5>
+
+                            <h2 class="text-danger">
+
+                                {{ wrong }}
+
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="card shadow border-0">
+
+                        <div class="card-body">
+
+                            <h5>Percentage</h5>
+
+                            <h2 class="text-warning">
+
+                                {{ percentage }}%
+
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card shadow border-0 mb-5">
+
+                <div class="card-body">
+
+                    <h3 class="mb-3">
+
+                        📊 Performance Overview
+
+                    </h3>
+
+                    <div class="progress mb-4" style="height:30px;">
+
+                        <div
+
+                            class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+
+                            style="width:{{ percentage }}%;">
+
+                            {{ percentage }}%
+
+                        </div>
+
+                    </div>
+
+                    {% if percentage >= 90 %}
+
+                        <div class="alert alert-success">
+
+                            <h3>
+
+                                🏆 Grade : A+
+
+                            </h3>
+
+                            <p>
+
+                                Outstanding Performance
+
+                            </p>
+
+                        </div>
+
+                    {% elif percentage >= 80 %}
+
+                        <div class="alert alert-primary">
+
+                            <h3>
+
+                                🥇 Grade : A
+
+                            </h3>
+
+                            <p>
+
+                                Excellent Work
+
+                            </p>
+
+                        </div>
+
+                    {% elif percentage >= 70 %}
+
+                        <div class="alert alert-info">
+
+                            <h3>
+
+                                🥈 Grade : B+
+
+                            </h3>
+
+                            <p>
+
+                                Very Good Performance
+
+                            </p>
+
+                        </div>
+
+                    {% elif percentage >= 60 %}
+
+                        <div class="alert alert-warning">
+
+                            <h3>
+
+                                🥉 Grade : B
+
+                            </h3>
+
+                            <p>
+
+                                Good Job
+
+                            </p>
+
+                        </div>
+
+                    {% elif percentage >= 40 %}
+
+                        <div class="alert alert-secondary">
+
+                            <h3>
+
+                                Grade : C
+
+                            </h3>
+
+                            <p>
+
+                                Keep Practicing
+
+                            </p>
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="alert alert-danger">
+
+                            <h3>
+
+                                Grade : F
+
+                            </h3>
+
+                            <p>
+
+                                Practice More
+
+                            </p>
+
+                        </div>
+
+                    {% endif %}
+                    <hr class="my-5">
+
+<h3 class="text-center mb-4">
+
+    📋 Answer Review
+
+</h3>
+
+{% for item in review %}
+
+<div class="card shadow-sm border-0 mb-4">
+
+    <div class="card-body">
+
+        <div class="d-flex justify-content-between">
+
+            <h5>
+
+                Question {{ forloop.counter }}
+
+            </h5>
+
+            {% if item.is_correct %}
+
+                <span class="badge bg-success">
+
+                    ✔ Correct
+
+                </span>
+
+            {% else %}
+
+                <span class="badge bg-danger">
+
+                    ✘ Incorrect
+
+                </span>
+
+            {% endif %}
+
+        </div>
+
+        <hr>
+
+        <p>
+
+            <strong>Question :</strong>
+
+            {{ item.question }}
+
+        </p>
+
+        <p>
+
+            <strong>Your Answer :</strong>
+
+            {% if item.is_correct %}
+
+                <span class="text-success fw-bold">
+
+                    {{ item.selected }}
+
+                </span>
+
+            {% else %}
+
+                <span class="text-danger fw-bold">
+
+                    {{ item.selected }}
+
+                </span>
+
+            {% endif %}
+
+        </p>
+
+        <p>
+
+            <strong>Correct Answer :</strong>
+
+            <span class="text-success fw-bold">
+
+                {{ item.correct }}
+
+            </span>
+
+        </p>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+<hr class="my-5">
+
+<div class="row text-center">
+
+    {% if percentage >= 60 %}
+
+    <div class="col-md-4 mb-3">
+
+        <a href="{% url 'download_certificate' result.id %}"
+
+           class="btn btn-success btn-lg w-100">
+
+            🏆 Download Certificate
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+    <div class="col-md-4 mb-3">
+
+        <a href="{% url 'categories' %}"
+
+           class="btn btn-primary btn-lg w-100">
+
+            🎯 Attempt Another Quiz
+
+        </a>
+
+    </div>
+
+    <div class="col-md-4 mb-3">
+
+        <a href="{% url 'dashboard' %}"
+
+           class="btn btn-dark btn-lg w-100">
+
+            🏠 Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+{% if percentage >= 90 %}
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<script>
+
+confetti({
+
+particleCount:250,
+
+spread:180,
+
+origin:{y:0.6}
+
+});
+
+setTimeout(function(){
+
+confetti({
+
+particleCount:150,
+
+angle:60,
+
+spread:80,
+
+origin:{x:0}
+
+});
+
+confetti({
+
+particleCount:150,
+
+angle:120,
+
+spread:80,
+
+origin:{x:1}
+
+});
+
+},600);
+
+</script>
+
+{% endif %}
+{% endblock %}

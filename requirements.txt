@@ -1,0 +1,7 @@
+Django>=6.0,<6.1
+django-jazzmin>=3.0.5,<3.1
+reportlab>=5.0,<6
+whitenoise>=6.9,<7
+gunicorn>=23,<24
+dj-database-url>=2.3,<3
+psycopg2-binary>=2.9.9,<3

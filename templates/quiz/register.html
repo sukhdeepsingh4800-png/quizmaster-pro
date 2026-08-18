@@ -1,0 +1,223 @@
+{% extends 'landing_base.html' %}
+{% load static %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+
+<div class="auth-page">
+
+    <div class="auth-card">
+
+        <h2 class="text-center mb-4">
+            📝 Create Your Account
+        </h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-info">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <!-- Username -->
+
+            <div class="mb-3">
+
+                <label class="form-label">Username</label>
+
+                <div class="input-group">
+
+                    <span class="input-group-text">
+                        <i class="bi bi-person-fill"></i>
+                    </span>
+
+                    <input
+                        type="text"
+                        name="username"
+                        class="form-control"
+                        placeholder="Enter Username"
+                        required>
+
+                </div>
+
+            </div>
+
+            <!-- Email -->
+
+            <div class="mb-3">
+
+                <label class="form-label">Email</label>
+
+                <div class="input-group">
+
+                    <span class="input-group-text">
+                        <i class="bi bi-envelope-fill"></i>
+                    </span>
+
+                    <input
+                        type="email"
+                        name="email"
+                        class="form-control"
+                        placeholder="Enter Email"
+                        required>
+
+                </div>
+
+            </div>
+
+            <!-- Password -->
+
+            <div class="mb-3">
+
+                <label class="form-label">Password</label>
+
+                <div class="input-group">
+
+                    <span class="input-group-text">
+                        <i class="bi bi-lock-fill"></i>
+                    </span>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        class="form-control"
+                        placeholder="Enter Password"
+                        required>
+
+                </div>
+
+                <small id="strength" class="fw-bold"></small>
+
+            </div>
+
+            <!-- Confirm Password -->
+
+            <div class="mb-3">
+
+                <label class="form-label">Confirm Password</label>
+
+                <div class="input-group">
+
+                    <span class="input-group-text">
+                        <i class="bi bi-shield-lock-fill"></i>
+                    </span>
+
+                    <input
+                        type="password"
+                        id="confirm_password"
+                        name="confirm_password"
+                        class="form-control"
+                        placeholder="Confirm Password"
+                        required>
+
+                </div>
+
+                <small id="matchMessage" class="fw-bold"></small>
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn btn-success w-100 register-btn">
+
+                🚀 Create Account
+
+            </button>
+
+        </form>
+
+        <hr>
+
+        <p class="text-center">
+
+            Already have an account?
+
+            <a href="{% url 'login' %}">
+                Login Here
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirm_password");
+
+    const strength = document.getElementById("strength");
+    const matchMessage = document.getElementById("matchMessage");
+
+    // Password Strength
+
+    password.addEventListener("keyup", function(){
+
+        const value = password.value;
+
+        if(value.length < 6){
+
+            strength.innerHTML = "🔴 Weak Password";
+            strength.style.color = "red";
+
+        }
+        else if(value.length < 10){
+
+            strength.innerHTML = "🟡 Medium Password";
+            strength.style.color = "orange";
+
+        }
+        else{
+
+            strength.innerHTML = "🟢 Strong Password";
+            strength.style.color = "lime";
+
+        }
+
+    });
+
+    // Password Match
+
+    confirmPassword.addEventListener("keyup", function(){
+
+        if(confirmPassword.value === ""){
+
+            matchMessage.innerHTML = "";
+
+        }
+
+        else if(password.value === confirmPassword.value){
+
+            matchMessage.innerHTML = "✅ Passwords Match";
+            matchMessage.style.color = "lime";
+
+        }
+
+        else{
+
+            matchMessage.innerHTML = "❌ Passwords Don't Match";
+            matchMessage.style.color = "red";
+
+        }
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

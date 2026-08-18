@@ -1,0 +1,263 @@
+/* ===================================================
+                PROFILE PAGE
+=================================================== */
+
+body{
+    background:linear-gradient(135deg,#eef2ff,#dbeafe,#f8fafc);
+    min-height:100vh;
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* ===============================
+        PROFILE CARD
+================================ */
+
+.profile-card{
+
+    background:linear-gradient(135deg,#4f46e5,#3b82f6,#06b6d4);
+
+    color:#fff;
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    box-shadow:0 20px 45px rgba(0,0,0,.18);
+
+}
+
+.profile-avatar{
+
+    transition:.4s;
+
+    border:6px solid rgba(255,255,255,.3);
+
+}
+
+.profile-avatar:hover{
+
+    transform:scale(1.08);
+
+    box-shadow:0 0 35px rgba(255,255,255,.6);
+
+}
+
+/* ===============================
+        STAT CARD
+================================ */
+
+.stat-card{
+
+    border:none;
+
+    border-radius:22px;
+
+    background:rgba(255,255,255,.72);
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+
+    transition:.35s;
+
+}
+
+.stat-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 22px 45px rgba(79,70,229,.20);
+
+}
+
+.stat-card h2{
+
+    font-weight:700;
+
+    color:#4f46e5;
+
+}
+
+.stat-card p{
+
+    color:#6b7280;
+
+    font-weight:600;
+
+}
+
+/* ===============================
+        NORMAL CARDS
+================================ */
+
+.card{
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+}
+
+.card-header{
+
+    font-weight:700;
+
+    font-size:18px;
+
+}
+
+/* ===============================
+        TABLE
+================================ */
+
+.table thead{
+
+    background:#4f46e5;
+
+    color:#fff;
+
+}
+
+.table tbody tr{
+
+    transition:.3s;
+
+}
+
+.table tbody tr:hover{
+
+    background:#eef4ff;
+
+    transform:scale(1.01);
+
+}
+
+/* ===============================
+        BADGE
+================================ */
+
+.badge{
+
+    border-radius:30px;
+
+    padding:8px 14px;
+
+}
+
+/* ===============================
+        BUTTON
+================================ */
+
+.btn{
+
+    border-radius:14px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.btn:hover{
+
+    transform:translateY(-3px);
+
+}
+
+/* ===============================
+        PROGRESS
+================================ */
+
+.progress{
+
+    height:16px;
+
+    border-radius:30px;
+
+    background:#dbeafe;
+
+}
+
+.progress-bar{
+
+    border-radius:30px;
+
+    font-weight:bold;
+
+}
+
+/* ===============================
+        SCROLLBAR
+================================ */
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#4f46e5;
+
+    border-radius:20px;
+
+}
+
+/* ===============================
+        ANIMATION
+================================ */
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-8px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+
+.profile-avatar{
+
+    animation:float 3s infinite ease-in-out;
+
+}
+
+/* ===============================
+        RESPONSIVE
+================================ */
+
+@media(max-width:768px){
+
+.profile-card{
+
+text-align:center;
+
+}
+
+.profile-avatar{
+
+margin-bottom:20px;
+
+}
+
+.stat-card{
+
+margin-bottom:20px;
+
+}
+
+}
